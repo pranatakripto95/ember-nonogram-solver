@@ -289,7 +289,7 @@ class Solver {
 
 function solvePuzzle(p: { w: number; h: number; rows: Clue[]; cols: Clue[] }): { grid: Int8Array; solved: boolean } {
   const area = p.w * p.h;
-  const nodeLimit = area <= 900 ? 30000 : 3000;
+  const nodeLimit = area <= 900 ? 30000 : area <= 2500 ? 5000 : 3000;
   const solver = new Solver(p.w, p.h, p.rows, p.cols, nodeLimit);
   return solver.solve();
 }
